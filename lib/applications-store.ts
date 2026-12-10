@@ -40,6 +40,50 @@ function database() {
   return pool;
 }
 
+const uploadWindowSeconds = 10 * 60;
+const maxUploadsPerWindow = 8;
+
+export async function getApplicationUploadWait(ipAddress: string): Promise<number> {
+  const result = await database().query<{ retry_after: number }>(
+    `WITH period AS (
+       SELECT statement_timestamp() AS started_at,
+              date_bin(make_interval(secs => $2::int), statement_timestamp(),
+                       '2000-01-01T00:00:00Z'::timestamptz)
+                + make_interval(secs => $2::int) AS expires_at
+     ), expired AS (
+       DELETE FROM seal_recruitment.application_upload_limits
+       WHERE (network, expires_at) IN (
+         SELECT network, expires_at
+         FROM seal_recruitment.application_upload_limits
+         WHERE expires_at <= statement_timestamp()
+         ORDER BY expires_at
+         LIMIT 100
+         FOR UPDATE SKIP LOCKED
+       )
+     ), accepted AS (
+       INSERT INTO seal_recruitment.application_upload_limits AS quota
+         (network, expires_at, attempts)
+       SELECT network(CASE
+                  WHEN $1::inet <<= '::ffff:0.0.0.0/96'::inet
+                    THEN '0.0.0.0'::inet + ($1::inet - '::ffff:0.0.0.0'::inet)
+                  WHEN family($1::inet) = 6 THEN set_masklen($1::inet, 64)
+                  ELSE $1::inet
+                END), expires_at, 1
+       FROM period
+       ON CONFLICT (network, expires_at) DO UPDATE
+         SET attempts = quota.attempts + 1
+         WHERE quota.attempts < $3
+       RETURNING 1
+     )
+     SELECT CASE WHEN EXISTS (SELECT 1 FROM accepted) THEN 0
+                 ELSE GREATEST(1, ceil(extract(epoch FROM (expires_at - started_at))))::int
+            END AS retry_after
+     FROM period`,
+    [ipAddress, uploadWindowSeconds, maxUploadsPerWindow],
+  );
+  return result.rows[0].retry_after;
+}
+
 export async function saveApplication(
   application: Application,
 ): Promise<SaveResult> {

@@ -10,3 +10,13 @@ CREATE TABLE IF NOT EXISTS seal_recruitment.applications (
   form_json jsonb NOT NULL,
   cv_pdf bytea NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS seal_recruitment.application_upload_limits (
+  network cidr NOT NULL,
+  expires_at timestamptz NOT NULL,
+  attempts integer NOT NULL,
+  PRIMARY KEY (network, expires_at)
+);
+
+CREATE INDEX IF NOT EXISTS application_upload_limits_expires_at
+  ON seal_recruitment.application_upload_limits (expires_at);

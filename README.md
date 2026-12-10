@@ -37,6 +37,8 @@ Untuk memindahkan lamaran lama, impor dari cadangan SQLite yang konsisten. Skrip
 npm run db:migrate -- --from-sqlite /path/to/applications.sqlite
 ```
 
+Formulir membatasi pengiriman menjadi 8 percobaan per 10 menit dari satu alamat IPv4 atau satu jaringan IPv6 /64. Percobaan yang melewati batas menerima respons `429` dengan waktu tunggu. Batas ini juga berlaku saat situs digunakan tanpa login. Jalankan migrasi skema sebelum memasang versi yang memakai batas pengiriman.
+
 Posisi diatur di `lib/vacancies.ts`. Status `open` dan `urgent` menerima lamaran. Posisi `closed` tetap bisa dibaca.
 
 ## GitHub dan Vercel Preview

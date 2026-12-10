@@ -1,5 +1,9 @@
 import { createHash } from "node:crypto";
-import { saveApplication } from "../../../lib/applications-store";
+import { isIP } from "node:net";
+import {
+  getApplicationUploadWait,
+  saveApplication,
+} from "../../../lib/applications-store";
 import { applicationLinkError } from "../../../lib/application-links";
 import {
   maxDocumentSize,
@@ -12,8 +16,19 @@ import {
 export const runtime = "nodejs";
 
 const maxRequestSize = maxDocumentSize + 32 * 1024;
-const json = (data: unknown, status: number) =>
-  Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
+const json = (data: unknown, status: number, headers?: Record<string, string>) =>
+  Response.json(data, {
+    status,
+    headers: { "Cache-Control": "no-store", ...headers },
+  });
+
+function applicationClientIp(request: Request) {
+  // Use only the platform's forwarding header. Local traffic shares one quota.
+  const ip = process.env.VERCEL === "1"
+    ? request.headers.get("x-vercel-forwarded-for")?.trim()
+    : undefined;
+  return ip && isIP(ip) ? ip : "0.0.0.0";
+}
 
 function matchesOrigin(request: Request, origin: string) {
   const configuredOrigin = process.env.SEAL_SITE_ORIGIN;
@@ -63,6 +78,23 @@ export async function POST(request: Request) {
       { message: `Ukuran unggahan melebihi ${maxDocumentSizeMB} MB. Pilih CV yang lebih kecil.` },
       413,
     );
+  try {
+    const retryAfter = await getApplicationUploadWait(applicationClientIp(request));
+    if (retryAfter > 0) {
+      const minutes = Math.ceil(retryAfter / 60);
+      return json(
+        { message: `Terlalu banyak percobaan. Tunggu sekitar ${minutes} menit, lalu kirim lagi.` },
+        429,
+        { "Retry-After": String(retryAfter) },
+      );
+    }
+  } catch {
+    return json(
+      { message: "Formulir sedang tidak tersedia. Coba kirim lagi sebentar lagi." },
+      503,
+    );
+  }
+
   let data: FormData;
   try {
     data = await readMultipart(request, type);
