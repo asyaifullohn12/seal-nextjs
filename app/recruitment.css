@@ -1,0 +1,867 @@
+.recruit {
+  background: var(--bg, #fff);
+  color: var(--ink, #191919);
+}
+.recruit h1,
+.recruit h2,
+.recruit h3,
+.recruit p {
+  margin: 0;
+}
+.recruit h1,
+.recruit h2,
+.recruit h3 {
+  font-weight: 580;
+  letter-spacing: -0.04em;
+  line-height: 1.09;
+  text-wrap: balance;
+}
+.career-intro {
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(
+    110deg,
+    var(--bg) 28%,
+    color-mix(in srgb, var(--accent) 6%, var(--bg))
+  );
+}
+.career-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(2rem, 8vw, 8rem);
+  align-items: center;
+  padding: 0 0 var(--content-gap);
+}
+.recruit h1 {
+  font-size: var(--page-title);
+  margin-bottom: 1rem;
+}
+.recruit .career-lead {
+  color: var(--muted);
+  font-size: var(--lead-size);
+  line-height: 1.58;
+  max-width: 41rem;
+}
+.career-benefits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-block-start: 1px solid var(--line);
+}
+.career-benefits > li {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.85rem 0;
+  border-block-end: 1px solid var(--line);
+}
+.career-benefits svg,
+.career-facts svg {
+  flex: none;
+  width: 1.25rem;
+  color: var(--accent-text);
+}
+.career-benefits strong,
+.career-benefits small {
+  display: block;
+}
+.career-benefits strong {
+  font-size: 1.05rem;
+}
+.career-benefits small {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+.career-directory,
+.career-subpage {
+  padding-bottom: var(--section-space);
+}
+.career-directory {
+  padding-top: var(--content-gap);
+}
+.career-jobs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.career-job {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  padding: clamp(1.25rem, 2vw, 1.8rem);
+  text-wrap: pretty;
+  min-width: 0;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.career-job:focus-within,
+.career-job:hover {
+  border-color: color-mix(in srgb, var(--accent) 52%, var(--line));
+}
+.career-job:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow);
+}
+.career-job-head {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.career-job-cat,
+.career-tags {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.career-badge {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.25;
+  padding: 0.34rem 0.63rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 1rem;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--ink) 5%, var(--panel));
+  border: 1px solid var(--line);
+}
+.career-job h2 {
+  font-size: var(--card-title);
+  margin: 1rem 0 0.6rem;
+}
+.career-job p,
+.career-job li,
+.career-aside p,
+.career-detail-content p,
+.career-detail-content li {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.career-meta {
+  list-style: none;
+  margin: 1.4rem 0;
+  padding: 1.1rem 0 0;
+  border-top: 1px solid var(--line);
+  width: 100%;
+}
+.career-job .career-meta li {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  font-size: 0.89rem;
+}
+.career-meta li + li {
+  margin-top: 0.38rem;
+}
+.career-meta svg {
+  flex: none;
+  width: 0.98rem;
+  height: 0.98rem;
+  margin-top: 0.2rem;
+}
+.career-text-link {
+  color: var(--accent-text);
+  font-size: 0.94rem;
+  font-weight: 650;
+}
+.career-empty {
+  border: 1px dashed var(--control-border);
+  border-radius: var(--card-radius);
+  text-align: center;
+  padding: clamp(1.6rem, 4vw, 3rem) 1.2rem;
+  background: var(--tint);
+}
+.career-empty h2 {
+  font-size: 1.55rem;
+  margin: 0.8rem 0 0.4rem;
+}
+.career-empty p {
+  color: var(--muted);
+  margin: 0;
+}
+.career-detail-head {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: var(--content-gap);
+}
+.career-detail-head h1 {
+  overflow-wrap: anywhere;
+}
+.career-tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.career-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.54fr);
+  align-items: start;
+  gap: clamp(2.4rem, 7vw, 7rem);
+  padding-top: clamp(2rem, 4.5vw, 4rem);
+}
+.career-detail-content section + section {
+  margin-top: 2.2rem;
+}
+.career-detail-content h2,
+.career-aside h2,
+.career-form legend {
+  font-size: var(--card-title);
+  margin: 0 0 0.8rem;
+}
+.career-detail-content ul {
+  padding-inline-start: 1.25rem;
+  margin: 0;
+}
+.career-detail-content li + li {
+  margin-top: 0.3rem;
+}
+.career-detail-content .career-source {
+  margin-top: 2.1rem;
+  font-size: 0.9rem;
+}
+.career-source a {
+  color: var(--accent-text);
+}
+.career-aside {
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  padding: clamp(1.3rem, 2.1vw, 2rem);
+  background: var(--panel);
+}
+.career-aside h2 {
+  margin: 0.3rem 0 1.15rem;
+}
+.career-facts {
+  margin: 0;
+}
+.career-facts > div {
+  display: grid;
+  grid-template-columns: 1.3rem auto;
+  column-gap: 0.7rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.career-facts svg {
+  grid-row: span 2;
+  margin-top: 0.1rem;
+  width: 1.05rem;
+}
+.career-facts dt,
+.career-receipt-data dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.career-facts dd {
+  margin: 0.18rem 0 0;
+  font-size: 1rem;
+  font-weight: 550;
+}
+.career-form fieldset {
+  margin: 0 0 2rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.career-form legend {
+  letter-spacing: -0.035em;
+  font-weight: 650;
+  padding: 0;
+  margin-bottom: 1.3rem;
+}
+.career-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+.career-fields .full {
+  grid-column: 1 / -1;
+}
+.career-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.career-field > label:not(.career-upload) {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.career-field > label span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.career-field > label .career-field-required {
+  color: var(--error);
+  font-weight: 650;
+}
+.career-field:focus-within > label {
+  color: var(--accent-text);
+}
+.career-field:has([aria-invalid="true"]):focus-within > label {
+  color: var(--error);
+}
+.career-field textarea {
+  resize: vertical;
+  min-height: 6.5rem;
+}
+.career-upload {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.15rem;
+  border-style: dashed;
+  cursor: pointer;
+  overflow: hidden;
+}
+.career-upload svg {
+  color: var(--accent-text);
+  flex: none;
+}
+.career-upload strong,
+.career-upload small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.career-upload strong {
+  color: var(--ink);
+  font-size: 0.96rem;
+}
+.career-upload small {
+  font-size: 0.84rem;
+  padding-top: 0.15rem;
+  color: var(--muted);
+}
+.career-upload input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.career-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  line-height: 1.55;
+  font-size: 0.93rem;
+  margin-bottom: 1.2rem;
+}
+.career-consent input {
+  flex: none;
+  accent-color: var(--accent);
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.2rem;
+}
+.career-error,
+.career-notice {
+  color: var(--error);
+  font-size: 0.9375rem;
+}
+.career-form .career-notice {
+  padding: 1rem;
+  background: var(--tint);
+  border: 1px solid color-mix(in srgb, var(--error) 45%, var(--line));
+  border-radius: var(--control-radius);
+  margin: 1rem 0;
+}
+.career-hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.career-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.career-receipt {
+  max-width: 52rem;
+  padding-block: clamp(3rem, 8vw, 8rem);
+  text-align: center;
+}
+.career-check {
+  display: grid;
+  place-items: center;
+  color: var(--accent-text);
+  background: var(--tint);
+  height: 3.6rem;
+  width: 3.6rem;
+  border-radius: 50%;
+  margin: 0 auto 1.35rem;
+}
+.career-receipt .career-lead {
+  margin: auto;
+}
+.career-receipt-data {
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  padding: 0.2rem 1.3rem;
+  margin: 2rem auto;
+  background: var(--panel);
+  max-width: 38rem;
+}
+.career-receipt-data > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  text-align: left;
+}
+.career-receipt-data > div + div {
+  border-top: 1px solid var(--line);
+}
+.career-receipt-data dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.career-receipt-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+@media (max-width: 900px) {
+  .career-jobs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .career-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 2.1rem;
+  }
+}
+@media (max-width: 720px) {
+  .career-intro-grid,
+  .career-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .career-benefits > li {
+    padding: 0.9rem 0;
+  }
+}
+@media (max-width: 570px) {
+  .career-jobs,
+  .career-fields {
+    grid-template-columns: 1fr;
+  }
+  .career-receipt-data > div {
+    display: block;
+  }
+  .career-receipt-data dd {
+    margin-top: 0.3rem;
+  }
+}
+
+.career-head-actions {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+.career-head-status {
+  color: var(--muted);
+  margin-top: 0.9rem !important;
+  max-width: 66ch;
+}
+.career-application {
+  max-width: 55rem;
+}
+.career-application-form {
+  max-width: 68rem;
+}
+.career-application-form .career-detail-head h1 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+.career-application-form .career-detail-head {
+  margin-bottom: 1.3rem;
+}
+.career-application .career-detail-head {
+  background: var(--detail-art);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  padding: clamp(1.25rem, 3.5vw, 2.75rem);
+}
+.career-application-note {
+  margin-block: clamp(1.25rem, 3vw, 2rem);
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--tint);
+  color: var(--ink);
+}
+.career-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 0.55rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 620;
+  color: var(--accent-text);
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+}
+.career-application-note p {
+  line-height: 1.55;
+}
+.career-text-link,
+.career-source a {
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset);
+}
+.career-application-note .career-text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+}
+.career-form .career-required {
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.career-form .career-form-panel {
+  margin-bottom: 1.55rem;
+  padding: 0.75rem clamp(1rem, 2.6vw, 1.65rem) clamp(1rem, 2.6vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--panel);
+}
+.career-form-panel legend {
+  margin: 0;
+  padding-inline: 0.4rem;
+  line-height: 1.3;
+}
+.career-test-link-field > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  color: var(--accent-text);
+  font-weight: 560;
+  font-size: 0.875rem;
+}
+.career-form-actions {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+}
+.career-job:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.career-job .career-meta {
+  margin-bottom: 0;
+}
+.career-consent {
+  margin-bottom: 0.3rem;
+  cursor: pointer;
+}
+.career-form .career-error {
+  margin-top: 0.2rem;
+}
+.career-form .career-submit-status {
+  color: var(--muted);
+  margin-top: 0.75rem;
+}
+
+.career-facts > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.career-notice:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.career-intro {
+  background: var(--page-intro-bg);
+}
+.career-intro-grid {
+  padding-block: 1rem clamp(2.5rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.career-intro h1 {
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+}
+.career-intro .career-lead {
+  max-width: 45ch;
+}
+.career-benefits {
+  border: 0;
+}
+.career-benefits > li {
+  padding-block: 1.1rem;
+}
+.career-benefits > li:first-child {
+  padding-top: 0;
+}
+.career-benefits > li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.career-badge {
+  border: 0;
+  border-radius: 6px;
+  font-size: 0.75rem;
+}
+.career-badge[data-status="open"] {
+  color: #245b35;
+  background: #e3f1e7;
+}
+:root[data-theme="dark"] .career-badge[data-status="open"] {
+  color: #b5e5c2;
+  background: #243e2d;
+}
+.career-badge[data-status="urgent"] {
+  color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 18%, var(--panel));
+}
+.career-job {
+  padding: 1.5rem;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+.career-job:hover {
+  box-shadow: none;
+  border-color: var(--accent-text);
+}
+.career-job[data-status="urgent"] {
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+  border-color: color-mix(in srgb, var(--accent-border) 55%, var(--line));
+}
+.career-job[data-status="urgent"]:is(:hover, :focus-within) {
+  border-color: var(--accent-border);
+}
+.career-job[data-status="closed"] {
+  background: var(--tint);
+  color: color-mix(in srgb, var(--ink) 55%, var(--muted));
+}
+:root[data-theme="dark"] .career-job[data-status="closed"] {
+  background: color-mix(in srgb, var(--bg) 75%, var(--panel));
+}
+.career-job[data-status="closed"]:hover {
+  border-color: var(--control-border);
+  transform: none;
+}
+.career-job-cat {
+  font-size: 0.8125rem;
+}
+.career-job h2 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  margin-block: 1.35rem 0.75rem;
+}
+.career-job > p {
+  margin-bottom: 0.85rem;
+  font-size: 0.9375rem;
+}
+.career-job .career-job-work-tags {
+  margin-bottom: 0.4rem;
+}
+.career-job .career-job-skill-tags {
+  margin-bottom: 1.15rem;
+}
+.career-job .career-job-tags li {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+.career-job-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.career-job-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 620;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+.career-job[data-status="closed"] .career-job-action {
+  color: var(--muted);
+}
+@media (min-width: 571px) {
+  .career-job {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-items: start;
+  }
+  .career-job-footer {
+    margin-top: 0;
+  }
+}
+.career-role-hero {
+  --detail-origin: 100% -18%;
+  background: var(--detail-art);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.career-role-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding-top: clamp(1.25rem, 3vw, 2.75rem);
+}
+.career-role-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.career-role-title h1 {
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.career-role-title .career-badge {
+  font-size: 0.875rem;
+}
+.career-role-top .career-tags {
+  margin: 1rem 0 0;
+}
+.career-tags li {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--tint);
+}
+.career-role-top .career-tags li:first-child {
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.career-role-facts {
+  box-shadow: var(--card-shadow);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 1px;
+  margin: clamp(1.25rem, 3vw, 2rem) 0 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--line);
+}
+.career-role-facts > div {
+  position: relative;
+  min-width: 0;
+  padding: 0.85rem 1rem 0.85rem 2.65rem;
+  background: var(--panel);
+}
+.career-role-facts dt {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.career-role-facts svg {
+  position: absolute;
+  inset-block-start: 0.9rem;
+  inset-inline-start: 0.9rem;
+  color: var(--accent-text);
+}
+.career-role-facts dd {
+  margin: 0.2rem 0 0;
+  font-weight: 570;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.career-apply-actions {
+  display: grid;
+  gap: 0.75rem;
+}
+.career-apply-actions .btn:disabled {
+  background: var(--tint);
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: default;
+  transform: none;
+}
+.career-role-body {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+.career-role-body .career-detail-content {
+  max-width: 76ch;
+}
+.career-role-body h2 {
+  font-size: var(--card-title);
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  margin-bottom: 0.75rem;
+}
+.career-role-body p + p {
+  margin-top: 0.65rem;
+}
+.career-apply-guide {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--tint);
+}
+@media (max-width: 900px) {
+  .career-intro-grid {
+    grid-template-columns: 1fr;
+  }
+  .career-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .career-benefits > li {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .career-benefits svg {
+    margin-bottom: 0.75rem;
+  }
+}
+@media (max-width: 650px) {
+  .career-role-facts {
+    grid-auto-flow: row;
+  }
+  .career-benefits,
+  .career-role-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .career-benefits > li {
+    display: flex;
+    gap: 1rem;
+  }
+  .career-benefits svg {
+    margin-top: 0.2rem;
+    margin-bottom: 0;
+  }
+}

@@ -1,0 +1,226 @@
+.home-program-panel {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-landing {
+    --home-hero-cover: 1.75rem;
+  }
+
+  /* The stage only holds the hero for the distance the panel will cover. */
+  .home-hero-stage::after {
+    content: "";
+    display: block;
+    block-size: var(--home-hero-cover);
+    pointer-events: none;
+  }
+
+  .home-hero-stage:not(:has(:focus-visible))
+    .home-hero[data-motion-paused="false"] {
+    position: sticky;
+    inset-block-start: calc(var(--head-h) + 1px);
+  }
+
+  .home-program-panel {
+    margin-block-start: calc(-1 * var(--home-hero-cover));
+    border-start-start-radius: 1rem;
+    border-start-end-radius: 1rem;
+    box-shadow: 0 -0.125rem 0.75rem #19130d0d;
+  }
+
+  .home-program-panel .partner-strip {
+    border-radius: inherit;
+  }
+}
+
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  .home-landing {
+    --home-hero-cover: 4rem;
+  }
+}
+
+@media (min-width: 981px) and (prefers-reduced-motion: no-preference) {
+  .home-landing {
+    --home-hero-cover: clamp(7rem, 16vh, 10rem);
+  }
+
+  .home-program-panel {
+    border-start-start-radius: 1.75rem;
+    border-start-end-radius: 1.75rem;
+  }
+}
+
+.home-stories {
+  min-width: 0;
+  padding: clamp(1.15rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--panel);
+}
+
+.home-stories-slides {
+  display: grid;
+}
+
+.home-story {
+  grid-area: 1 / 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.home-story[aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.home-story figcaption img {
+  flex: none;
+}
+
+.home-stories-controls {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.home-stories-count {
+  margin-right: auto;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-stories-controls button {
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
+  background: var(--panel);
+}
+
+.home-stories-controls button:hover {
+  border-color: var(--accent-border);
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+  color: var(--accent-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-story[aria-hidden="false"] {
+    animation: home-story-enter 240ms ease-out both;
+  }
+}
+
+@keyframes home-story-enter {
+  from {
+    transform: translateX(6px);
+  }
+}
+
+@supports (animation-timeline: view()) and
+  (animation-range: entry 0% entry 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-landing :is(.home-swipe, .home-drift) {
+      --home-swipe-shift: 0.65rem;
+      view-timeline: --home-swipe block;
+      view-timeline-inset: 0 8%;
+    }
+
+    .home-landing .home-swipe {
+      --home-swipe-overlap: 0.5rem;
+      position: relative;
+      isolation: isolate;
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .home-swipe::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: calc(-1 * var(--home-swipe-overlap)) 0 0;
+      pointer-events: none;
+      border-block: 1px solid var(--line);
+      border-radius: clamp(1rem, 2vw, 1.65rem) clamp(1rem, 2vw, 1.65rem) 0 0;
+      background: var(--tint);
+      animation: home-swipe-surface 1s cubic-bezier(0.22, 0.68, 0.32, 1) both;
+      animation-timeline: --home-swipe;
+      animation-range: entry 0% entry 88%;
+    }
+
+    .home-swipe > .wrap,
+    .home-drift > .home-drift-content {
+      animation: home-swipe-content 1s cubic-bezier(0.22, 0.68, 0.32, 1) both;
+      animation-timeline: --home-swipe;
+      animation-range: entry 0% entry 78%;
+    }
+
+    .home-swipe:is(:focus-within, :target)::before,
+    .home-swipe:is(:focus-within, :target) > .wrap,
+    .home-drift:is(:focus-within, :target) > .home-drift-content,
+    .home-landing:has(.home-hero[data-motion-paused="true"])
+      .home-swipe::before,
+    .home-landing:has(.home-hero[data-motion-paused="true"])
+      .home-swipe
+      > .wrap,
+    .home-landing:has(.home-hero[data-motion-paused="true"])
+      .home-drift
+      > .home-drift-content {
+      animation-name: none;
+    }
+  }
+
+  @media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+    .home-landing :is(.home-swipe, .home-drift) {
+      --home-swipe-shift: 1rem;
+    }
+
+    .home-landing .home-swipe {
+      --home-swipe-overlap: 0.875rem;
+    }
+  }
+
+  @media (min-width: 981px) and (prefers-reduced-motion: no-preference) {
+    .home-landing :is(.home-swipe, .home-drift) {
+      --home-swipe-shift: 1.75rem;
+    }
+
+    .home-landing .home-swipe {
+      --home-swipe-overlap: 1.375rem;
+    }
+
+    .home-landing .story-section.home-swipe {
+      --home-swipe-overlap: 1.125rem;
+      --home-swipe-shift: 1.5rem;
+    }
+  }
+}
+
+@keyframes home-swipe-surface {
+  from {
+    transform: translateY(
+      calc(var(--home-swipe-overlap) + var(--home-swipe-shift))
+    );
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes home-swipe-content {
+  from {
+    transform: translateY(var(--home-swipe-shift));
+  }
+  to {
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,119 @@
+.talent-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.talent-card {
+  --talent-card-padding: clamp(1rem, 2vw, 1.25rem);
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--panel);
+}
+.talent-card:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.talent-card-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding: var(--talent-card-padding);
+  border-radius: calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px) 0
+    0;
+  background: var(--page-intro-bg);
+}
+
+.talent-card-header :is(img, .talent-avatar-placeholder) {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+  object-position: center 27%;
+  border-radius: var(--control-radius);
+  background: var(--tint);
+}
+
+.talent-avatar-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.cp .talent-card-header h3 {
+  font-size: clamp(1.0625rem, 1.65vw, 1.31rem);
+  line-height: 1.27;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.talent-card-header .talent-role {
+  margin-top: 0.25rem;
+  color: var(--accent-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.talent-card-body {
+  padding: var(--talent-card-padding);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.talent-card-body .talent-card-campus {
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.talent-card-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3rem;
+  margin-inline: var(--talent-card-padding);
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.talent-card:is(:hover, :focus-visible) .talent-card-action {
+  color: var(--accent-text);
+}
+@media (hover: hover) and (pointer: fine) {
+  .talent-card:hover {
+    border-color: color-mix(in srgb, var(--accent-border) 70%, var(--line));
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .talent-card {
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease;
+  }
+  .talent-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 900px) {
+  .talent-directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .talent-directory-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,383 @@
+.talent-detail {
+  padding-bottom: var(--section-space);
+}
+
+.talent-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(17rem, 1fr) minmax(0, 2.1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-top: 0.75rem;
+}
+
+.talent-profile-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--panel);
+}
+.talent-profile-rail {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+.talent-id-card {
+  display: grid;
+  gap: 0.85rem;
+  padding: clamp(0.9rem, 2vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--panel);
+}
+.cp .talent-id-card h2 {
+  font-size: clamp(1.125rem, 2vw, 1.4rem);
+}
+.talent-id-preview {
+  display: block;
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0.9rem;
+  box-shadow: var(--card-shadow);
+  cursor: zoom-in;
+}
+.talent-id-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1011 / 638;
+  border-radius: inherit;
+  background: var(--tint);
+}
+.talent-id-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.talent-id-actions .btn {
+  padding-inline: 0.35rem;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+}
+.talent-id-actions svg {
+  flex: none;
+}
+.talent-id-size {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.talent-id-zoom-icon {
+  position: absolute;
+  inset: 0.55rem 0.55rem auto auto;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
+  background: var(--panel);
+  color: var(--ink);
+}
+body:has(.talent-id-dialog[open]) {
+  overflow: hidden;
+}
+.talent-id-dialog {
+  width: min(calc(100% - 1rem), 70rem);
+  max-width: none;
+  max-height: calc(100dvh - 1rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--panel);
+  color: var(--ink);
+}
+.talent-id-dialog::backdrop {
+  background: rgb(16 14 12 / 72%);
+}
+.talent-id-dialog-content {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: calc(100dvh - 1rem - 2px);
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+.talent-id-dialog-content header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.talent-id-dialog-content header .btn {
+  width: var(--control-height);
+  flex: none;
+  padding: 0;
+}
+.talent-id-dialog-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: clamp(0.9rem, 2vw, 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+.talent-id-dialog-cards figure {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+  margin: 0;
+}
+.talent-id-dialog-cards figcaption {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.talent-id-dialog-cards img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1011 / 638;
+  border-radius: var(--control-radius);
+  background: var(--tint);
+}
+.talent-id-dialog-content > .talent-id-actions {
+  width: min(100%, 24rem);
+  justify-self: center;
+}
+@media (max-width: 700px) {
+  .talent-id-dialog {
+    width: min(calc(100% - 0.5rem), 30rem);
+  }
+  .talent-id-dialog-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.talent-portrait {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 2.6vw, 2rem);
+  border-radius: calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px) 0
+    0;
+  --detail-origin: 103% 10%;
+  --detail-radius: 92%;
+  background: var(--detail-art);
+  border-bottom: 1px solid var(--line);
+}
+
+.talent-portrait :is(img, .talent-portrait-placeholder) {
+  border: 4px solid var(--panel);
+  box-shadow: var(--card-shadow);
+  width: min(100%, 13rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: var(--control-radius);
+  background: var(--tint);
+}
+
+.talent-portrait-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.talent-profile-content p + p {
+  margin-top: 0.65rem;
+}
+
+.talent-identity {
+  padding: clamp(1.125rem, 2.2vw, 1.65rem);
+}
+
+.cp .talent-identity h1 {
+  font-size: clamp(1.625rem, 2.25vw, 2.15rem);
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.talent-identity .talent-role {
+  margin-top: 0.4rem;
+  color: var(--accent-text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.cp .talent-education {
+  display: grid;
+  gap: 0.95rem;
+  margin-top: 1.2rem;
+  padding-block: 1.15rem 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.talent-education dt {
+  margin-bottom: 0.2rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.talent-education dd {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.talent-education dd span {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.cp .talent-profile-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  list-style: none;
+}
+.talent-profile-actions .btn {
+  width: 100%;
+  height: 100%;
+  gap: 0.35rem;
+  padding-inline: 0.5rem;
+  font-size: 0.875rem;
+}
+.talent-profile-actions svg {
+  flex: none;
+}
+.talent-profile-actions [data-brand] {
+  color: var(--muted);
+}
+.talent-profile-actions [data-brand="instagram"] {
+  --brand-color: #c13584;
+}
+.talent-profile-actions [data-brand="linkedin"] {
+  --brand-color: #0a66c2;
+}
+.talent-profile-actions [data-brand="github"] {
+  --brand-color: #0d1117;
+}
+:root[data-theme="dark"] .talent-profile-actions [data-brand="instagram"] {
+  --brand-color: #f777b6;
+}
+:root[data-theme="dark"] .talent-profile-actions [data-brand="linkedin"] {
+  --brand-color: #70b5f9;
+}
+:root[data-theme="dark"] .talent-profile-actions [data-brand="github"] {
+  --brand-color: #fff;
+}
+.talent-profile-actions .btn:focus-visible [data-brand] {
+  color: var(--brand-color);
+}
+@media (hover: hover) and (pointer: fine) {
+  .talent-profile-actions .btn:hover [data-brand] {
+    color: var(--brand-color);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .talent-profile-actions [data-brand] {
+    transition: color 180ms ease;
+  }
+}
+
+.talent-profile-content {
+  min-width: 0;
+}
+
+.talent-profile-content > section {
+  padding-block: 1.5rem;
+}
+
+.talent-profile-content > section:first-child {
+  padding-top: 0.35rem;
+}
+
+.talent-profile-content > section + section {
+  border-top: 1px solid var(--line);
+}
+
+.cp .talent-profile-content h2 {
+  margin-bottom: 0.65rem;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.talent-profile-content p {
+  max-width: 67ch;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.cp .talent-project-list {
+  display: grid;
+  list-style: none;
+  margin-top: 1.3rem;
+}
+
+.talent-project-list > li {
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.talent-project-list > li:last-child {
+  padding-bottom: 0;
+}
+
+.cp .talent-project-list h3 {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+}
+
+.talent-project-list .talent-project-context {
+  margin-block: 0.25rem 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.cp .talent-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.talent-tags li {
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  background: var(--tint);
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.talent-profile-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 1.75rem;
+  padding-block-start: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 700px) {
+  .talent-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .talent-portrait :is(img, .talent-portrait-placeholder) {
+    width: min(100%, 10rem);
+  }
+}
