@@ -1,6 +1,7 @@
 /node_modules/
 /.next/
 /.vercel/
+/.agents/
 /out/
 /.seal-data/
 next-env.d.ts
@@ -10,6 +11,9 @@ next-env.d.ts
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
 *.pem
 *.log
 .DS_Store
