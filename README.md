@@ -41,17 +41,41 @@ Posisi diatur di `lib/vacancies.ts`. Status `open` dan `urgent` menerima lamaran
 
 ## GitHub dan Vercel Preview
 
-Kode ada di [repositori privat SEAL](https://github.com/asyaifullohn12/seal-nextjs). Gunakan branch `preview` untuk perubahan yang akan direview. Tim bisa melihat hasilnya di [Preview SEAL](https://seal-preview.vercel.app).
+Kode ada di [repositori privat SEAL](https://github.com/asyaifullohn12/seal-nextjs). Setiap push ke branch `preview` memicu build otomatis di Vercel. Setelah build berhasil, [Preview SEAL](https://seal-preview.vercel.app) menampilkan versi terbaru dan bisa dibuka tanpa login Vercel.
 
-Neon terhubung ke environment **Preview**. Untuk menyiapkan database Preview baru, terapkan [skema lamaran](db/applications.sql) lewat SQL Editor atau jalankan migrasi dari CLI.
+### Push perubahan
+
+Dari folder proyek, pindah ke branch `preview` dan ambil perubahan terbaru sebelum mulai mengedit.
+
+```bash
+git switch preview
+git pull --ff-only origin preview
+```
+
+Setelah perubahan siap, tambahkan file yang ingin dikirim. Contoh untuk perubahan README.
+
+```bash
+git add README.md
+git commit -m "Perbarui panduan SEAL"
+git push origin preview
+git rev-parse --short HEAD
+```
+
+### Cek hasil deploy
+
+1. Buka [Deployments proyek SEAL](https://vercel.com/syain/seal-nextjs/deployments) dan cari commit yang baru di-push.
+2. Pastikan branch-nya `preview` dan environment-nya **Preview**. Tunggu status **Ready**. Jika build gagal, buka **Build Logs** pada deployment tersebut.
+3. Buka [Preview SEAL](https://seal-preview.vercel.app) di jendela privat dan cek halaman yang diubah.
+
+### Siapkan database Preview
+
+Neon terhubung ke environment **Preview**. Untuk database Preview baru, terapkan [skema lamaran](db/applications.sql) lewat SQL Editor atau jalankan migrasi dari CLI.
 
 ```bash
 vercel link
 vercel env pull .env.preview.local --environment=preview
 node --env-file=.env.preview.local scripts/migrate-applications.mjs
 ```
-
-Untuk deploy manual, jalankan `vercel deploy --environment=preview`. Setelah deployment siap, arahkan alias ke URL Preview baru dengan `vercel alias set <url-deployment> seal-preview.vercel.app`.
 
 Biarkan `SEAL_SITE_ORIGIN` kosong untuk URL Preview yang dibuat Vercel. Isi variabel ini jika aplikasi berjalan di balik reverse proxy dengan origin tetap.
 
