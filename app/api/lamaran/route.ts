@@ -1,9 +1,14 @@
 import { createHash } from "node:crypto";
 import { isIP } from "node:net";
 import {
+  consumeApplicationChallenge,
   getApplicationUploadWait,
   saveApplication,
 } from "../../../lib/applications-store";
+import {
+  applicationTurnstile,
+  verifyApplicationChallenge,
+} from "../../../lib/application-turnstile";
 import { applicationLinkError } from "../../../lib/application-links";
 import {
   maxDocumentSize,
@@ -93,6 +98,32 @@ export async function POST(request: Request) {
       { message: "Formulir sedang tidak tersedia. Coba kirim lagi sebentar lagi." },
       503,
     );
+  }
+
+  const turnstile = applicationTurnstile();
+  if (turnstile.state === "unavailable") {
+    return json({ message: "Verifikasi keamanan belum tersedia. Coba lagi nanti." }, 503);
+  }
+  if (turnstile.state === "enabled") {
+    const token = request.headers.get("X-Turnstile-Token")?.trim() ?? "";
+    try {
+      const publicUrl = process.env.SEAL_SITE_ORIGIN || origin || request.url;
+      const hostname = new URL(publicUrl).hostname;
+      if (
+        !(await verifyApplicationChallenge(token, hostname, turnstile)) ||
+        !(await consumeApplicationChallenge(createHash("sha256").update(token).digest("hex")))
+      ) {
+        return json(
+          { message: "Verifikasi keamanan belum berhasil atau sudah kedaluwarsa. Selesaikan verifikasi, lalu kirim lagi." },
+          403,
+        );
+      }
+    } catch {
+      return json(
+        { message: "Verifikasi keamanan sedang terganggu. Coba kirim lagi sebentar lagi." },
+        503,
+      );
+    }
   }
 
   let data: FormData;

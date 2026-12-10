@@ -1,4 +1,5 @@
 import { notFound, redirect } from "next/navigation";
+import { applicationTurnstile } from "../../../../lib/application-turnstile";
 import {
   officialProgram,
   officialTechnicalTestUrl,
@@ -27,6 +28,7 @@ export default async function ApplyPage({ params }: Props) {
   if (!item || item.status === "closed") notFound();
   if (item.applicationUrl) redirect(item.applicationUrl);
   const preview = item.status === "program";
+  const turnstile = applicationTurnstile();
   return (
     <div className="wrap career-subpage career-application career-application-form">
       <Breadcrumbs
@@ -58,13 +60,20 @@ export default async function ApplyPage({ params }: Props) {
           </a>
         </div>
       )}
-      <ApplicationForm
-        slug={item.slug}
-        preview={preview}
-        portfolioRequired={Boolean(item.portfolioRequired)}
-        githubRequired={requiresApplicationGithub(item.slug)}
-        technicalTestUrl={item.technicalTestUrl ?? officialTechnicalTestUrl}
-      />
+      {turnstile.state === "unavailable" ? (
+        <p className="career-notice" role="status">
+          Verifikasi keamanan belum tersedia. Silakan buka kembali formulir ini nanti.
+        </p>
+      ) : (
+        <ApplicationForm
+          slug={item.slug}
+          preview={preview}
+          portfolioRequired={Boolean(item.portfolioRequired)}
+          githubRequired={requiresApplicationGithub(item.slug)}
+          technicalTestUrl={item.technicalTestUrl ?? officialTechnicalTestUrl}
+          turnstile={turnstile.state === "enabled" ? turnstile.widget : undefined}
+        />
+      )}
     </div>
   );
 }

@@ -84,6 +84,30 @@ export async function getApplicationUploadWait(ipAddress: string): Promise<numbe
   return result.rows[0].retry_after;
 }
 
+export async function consumeApplicationChallenge(tokenDigest: string) {
+  // A shared unique key prevents concurrent redemption across function instances.
+  const result = await database().query(
+    `WITH expired AS (
+       DELETE FROM seal_recruitment.application_challenges
+       WHERE token_digest IN (
+         SELECT token_digest
+         FROM seal_recruitment.application_challenges
+         WHERE expires_at <= statement_timestamp() AND token_digest <> $1
+         ORDER BY expires_at
+         LIMIT 100
+         FOR UPDATE SKIP LOCKED
+       )
+     )
+     INSERT INTO seal_recruitment.application_challenges AS challenge (token_digest, expires_at)
+     VALUES ($1, statement_timestamp() + interval '10 minutes')
+     ON CONFLICT (token_digest) DO UPDATE
+       SET expires_at = EXCLUDED.expires_at
+       WHERE challenge.expires_at <= statement_timestamp()`,
+    [tokenDigest],
+  );
+  return result.rowCount === 1;
+}
+
 export async function saveApplication(
   application: Application,
 ): Promise<SaveResult> {

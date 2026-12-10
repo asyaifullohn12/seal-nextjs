@@ -1,9 +1,31 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import Script from "next/script";
 import { FileText } from "lucide-react";
 import { applicationLinkError } from "../../../../lib/application-links";
 import { maxDocumentSize, maxDocumentSizeMB } from "../../../../lib/vacancies";
+
+type TurnstileWidget = { siteKey: string; action: string };
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (container: HTMLElement, options: {
+        sitekey: string;
+        action: string;
+        theme: "auto" | "light" | "dark";
+        size: "flexible" | "compact";
+        "response-field": false;
+        callback: (token: string) => void;
+        "expired-callback": () => void;
+        "error-callback": () => void;
+      }) => string;
+      reset: (id: string) => void;
+      remove: (id: string) => void;
+    };
+  }
+}
 
 type Field = {
   name: string;
@@ -128,12 +150,14 @@ export default function ApplicationForm({
   portfolioRequired,
   githubRequired,
   technicalTestUrl,
+  turnstile,
 }: {
   slug: string;
   preview: boolean;
   portfolioRequired: boolean;
   githubRequired: boolean;
   technicalTestUrl: string;
+  turnstile?: TurnstileWidget;
 }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState("");
@@ -143,6 +167,52 @@ export default function ApplicationForm({
   const formRef = useRef<HTMLFormElement>(null);
   const submission = useRef("");
   const locked = useRef(false);
+  const challengeContainer = useRef<HTMLDivElement>(null);
+  const challengeId = useRef<string | null>(null);
+  const challengeToken = useRef("");
+  const [challengeStatus, setChallengeStatus] = useState("");
+  const [challengeReady, setChallengeReady] = useState(false);
+
+  useEffect(() => {
+    const container = challengeContainer.current;
+    if (!challengeReady || !turnstile || !container) return;
+    const widget = window.turnstile;
+    if (!widget) {
+      setChallengeStatus("Verifikasi tidak bisa dimuat. Muat ulang halaman.");
+      return;
+    }
+
+    try {
+      const theme = document.documentElement.dataset.theme;
+      const id = widget.render(container, {
+        sitekey: turnstile.siteKey,
+        action: turnstile.action,
+        theme: theme === "dark" || theme === "light" ? theme : "auto",
+        size: container.clientWidth < 300 ? "compact" : "flexible",
+        "response-field": false,
+        callback(token) {
+          challengeToken.current = token;
+          setChallengeStatus("");
+        },
+        "expired-callback"() {
+          challengeToken.current = "";
+          setChallengeStatus("Verifikasi sedang diperbarui.");
+        },
+        "error-callback"() {
+          challengeToken.current = "";
+          setChallengeStatus("Verifikasi belum berhasil. Tunggu percobaan ulang atau muat ulang halaman.");
+        },
+      });
+      challengeId.current = id;
+      return () => {
+        challengeId.current = null;
+        challengeToken.current = "";
+        widget.remove(id);
+      };
+    } catch {
+      setChallengeStatus("Verifikasi tidak bisa dimuat. Muat ulang halaman.");
+    }
+  }, [challengeReady, turnstile]);
 
   useEffect(() => {
     if (!focusField) return;
@@ -255,6 +325,11 @@ export default function ApplicationForm({
       );
       return;
     }
+    const token = challengeToken.current;
+    if (turnstile && !token) {
+      showErrors("Selesaikan verifikasi keamanan sebelum mengirim lamaran.");
+      return;
+    }
     if (!submission.current) submission.current = crypto.randomUUID();
     data.set("submissionId", submission.current);
     data.set("opportunity", slug);
@@ -266,6 +341,7 @@ export default function ApplicationForm({
     try {
       const response = await fetch("/api/lamaran", {
         method: "POST",
+        headers: turnstile ? { "X-Turnstile-Token": token } : undefined,
         body: data,
       });
       if (response.status === 413) {
@@ -294,8 +370,10 @@ export default function ApplicationForm({
         "Kami belum bisa memastikan formulir sudah terkirim. Periksa koneksi, lalu coba kirim lagi dari halaman ini.",
       );
     } finally {
+      challengeToken.current = "";
       locked.current = false;
       setBusy(false);
+      if (challengeId.current !== null) window.turnstile?.reset(challengeId.current);
     }
   }
 
@@ -412,6 +490,19 @@ export default function ApplicationForm({
           : "Saya setuju data dan berkas saya disimpan untuk seleksi posisi ini."}
       </label>
       {errorText("consent")}
+      {turnstile && (
+        <div>
+          <Script
+            id="seal-turnstile"
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+            strategy="afterInteractive"
+            onReady={() => setChallengeReady(true)}
+            onError={() => setChallengeStatus("Verifikasi tidak bisa dimuat. Muat ulang halaman.")}
+          />
+          <div ref={challengeContainer} aria-label="Verifikasi keamanan Cloudflare" />
+          {challengeStatus && <p className="career-hint" role="status">{challengeStatus}</p>}
+        </div>
+      )}
       <div className="career-form-actions">
         <Link className="btn secondary" href={`/magang/${slug}`}>
           Batal

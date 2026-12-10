@@ -41,6 +41,12 @@ Formulir membatasi pengiriman menjadi 8 percobaan per 10 menit dari satu alamat 
 
 Posisi diatur di `lib/vacancies.ts`. Status `open` dan `urgent` menerima lamaran. Posisi `closed` tetap bisa dibaca.
 
+### Verifikasi Turnstile
+
+Gunakan widget Cloudflare Turnstile mode Managed dengan hostname `seal-preview.vercel.app`. Isi `TURNSTILE_SITE_KEY` dan `TURNSTILE_SECRET_KEY` untuk environment **Preview** di Vercel. Simpan secret hanya sebagai variabel server.
+
+Jalankan migrasi skema sebelum deploy. Server memverifikasi token sebelum membaca CV dan hanya menerima satu pengiriman untuk setiap token. Formulir tetap bisa diakses tanpa akun. Di komputer lokal, kosongkan kedua variabel atau gunakan [kunci uji resmi Cloudflare](https://developers.cloudflare.com/turnstile/troubleshooting/testing/).
+
 ## GitHub dan Vercel Preview
 
 Kode ada di [repositori privat SEAL](https://github.com/asyaifullohn12/seal-nextjs). Setiap push ke branch `preview` memicu build otomatis di Vercel. Setelah build berhasil, [Preview SEAL](https://seal-preview.vercel.app) menampilkan versi terbaru dan bisa dibuka tanpa login Vercel.
