@@ -70,7 +70,9 @@ html:has(.wawasan-reader) {
 
 .wawasan-article-cover {
   position: relative;
-  aspect-ratio: 1.82;
+  justify-self: center;
+  inline-size: min(100%, 36rem);
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--card-radius);
@@ -241,9 +243,13 @@ html:has(.wawasan-reader) {
   }
 
   .wawasan-banner-width[data-cover="true"] .wawasan-article-intro {
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, var(--banner-title-column, 1.45fr)) minmax(0, 1fr);
     align-items: center;
-    gap: var(--wawasan-column-gap);
+    column-gap: clamp(1.75rem, 3vw, 3rem);
+  }
+
+  .wawasan-article-intro:has(h1[data-long-title="true"]) {
+    --banner-title-column: 1.3fr;
   }
 
   .wawasan-reader[data-related="true"] .wawasan-reading-layout {
