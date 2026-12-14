@@ -31,7 +31,7 @@ export default async function ArticlePage({ params }: Props) {
     .slice(0, 2);
 
   return (
-    <main className="cp wawasan-reader">
+    <main className="cp wawasan-reader" data-related={related.length > 0}>
       <article aria-labelledby="judul-artikel">
         <header className="wawasan-article-banner">
           <div className="wrap wawasan-banner-width" data-cover={Boolean(article.image)}>
@@ -59,31 +59,33 @@ export default async function ArticlePage({ params }: Props) {
           </div>
         </header>
 
-        <div className="wrap wawasan-reading-width wawasan-reading-layout">
-          <div className="wawasan-prose" dangerouslySetInnerHTML={{ __html: html }} />
-          <footer className="wawasan-article-end">
-            <Link className="btn secondary" href="/wawasan">
-              <ArrowLeft size={17} aria-hidden /> Kembali ke Wawasan
-            </Link>
-          </footer>
+        <div className="wrap wawasan-reading-layout">
+          <div className="wawasan-reading-column">
+            <div className="wawasan-prose" dangerouslySetInnerHTML={{ __html: html }} />
+            <footer className="wawasan-article-end">
+              <Link className="btn secondary" href="/wawasan">
+                <ArrowLeft size={17} aria-hidden /> Kembali ke Wawasan
+              </Link>
+            </footer>
+          </div>
+
+          {related.length > 0 && (
+            <aside className="wawasan-related" aria-labelledby="wawasan-related-title">
+              <h2 id="wawasan-related-title">Bacaan Terkait</h2>
+              <ul>
+                {related.map((item) => (
+                  <li key={item.id}>
+                    <Link href={`/wawasan/${item.slug}`}>
+                      <span>{item.title}</span>
+                      <ArrowRight size={18} aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
         </div>
       </article>
-
-      {related.length > 0 && (
-        <section className="wrap wawasan-reading-width wawasan-related" aria-labelledby="wawasan-related-title">
-          <h2 id="wawasan-related-title">Bacaan Terkait</h2>
-          <ul>
-            {related.map((item) => (
-              <li key={item.id}>
-                <Link href={`/wawasan/${item.slug}`}>
-                  <span>{item.title}</span>
-                  <ArrowRight size={18} aria-hidden />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </main>
   );
 }

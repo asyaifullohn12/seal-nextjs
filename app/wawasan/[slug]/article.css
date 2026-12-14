@@ -4,11 +4,14 @@ html:has(.wawasan-reader) {
 
 .wawasan-reader {
   --reading-width: 42rem;
+  --wawasan-layout-width: 66rem;
+  --wawasan-column-gap: clamp(2rem, 4vw, 3.75rem);
   padding-bottom: var(--section-space);
 }
 
-.wawasan-reader .wawasan-reading-width,
-.wawasan-reader .wawasan-banner-width {
+.wawasan-reader :is(.wawasan-reading-layout, .wawasan-banner-width),
+.wawasan-reading-column,
+.wawasan-article-header {
   max-width: var(--reading-width);
 }
 
@@ -191,8 +194,10 @@ html:has(.wawasan-reader) {
 }
 
 .wawasan-reader .wawasan-related h2 {
-  margin-bottom: 0.6rem;
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  margin-bottom: 0.7rem;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  font-weight: 620;
+  line-height: 1.3;
 }
 
 .wawasan-related li {
@@ -210,7 +215,10 @@ html:has(.wawasan-reader) {
   gap: 1rem;
   min-height: var(--control-height);
   padding-block: 0.85rem;
+  font-size: 0.9375rem;
   font-weight: 580;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .wawasan-related a:hover {
@@ -223,13 +231,25 @@ html:has(.wawasan-reader) {
 }
 
 @media (min-width: 960px) {
+  .wawasan-reader[data-related="true"] :is(.wawasan-reading-layout, .wawasan-banner-width),
   .wawasan-reader .wawasan-banner-width[data-cover="true"] {
-    max-width: 66rem;
+    max-width: var(--wawasan-layout-width);
   }
 
   .wawasan-banner-width[data-cover="true"] .wawasan-article-intro {
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(2rem, 4vw, 3.75rem);
+    gap: var(--wawasan-column-gap);
+  }
+
+  .wawasan-reader[data-related="true"] .wawasan-reading-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(15rem, 24vw, 20rem);
+    align-items: start;
+    gap: var(--wawasan-column-gap);
+  }
+
+  .wawasan-related {
+    margin-top: 0;
   }
 }
