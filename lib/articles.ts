@@ -13,7 +13,7 @@ function articleText(html: string) {
 
 export function prepareArticleBody(body: string) {
   const hasSections = body.includes("<h2>");
-  const sections: { id: string; title: string }[] = [];
+  let sectionCount = 0;
   const html = body.replace(headingPattern, (_, level: string, text: string) => {
     if (hasSections && level === "3") return `<h3>${text}</h3>`;
 
@@ -23,13 +23,12 @@ export function prepareArticleBody(body: string) {
       .trim();
     if (!title) return `<h2>${text}</h2>`;
 
-    const id = `bagian-${sections.length + 1}`;
-    sections.push({ id, title });
-    return `<h2 id="${id}" tabindex="-1">${text}</h2>`;
+    sectionCount += 1;
+    return `<h2 id="bagian-${sectionCount}" tabindex="-1">${text}</h2>`;
   });
 
   const words = articleText(body).split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
   const readingMinutes = Math.max(1, Math.ceil(words / 200));
 
-  return { html, sections, readingMinutes };
+  return { html, readingMinutes };
 }

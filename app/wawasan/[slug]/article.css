@@ -4,22 +4,20 @@ html:has(.wawasan-reader) {
 
 .wawasan-reader {
   --reading-width: 42rem;
-  --toc-width: 14rem;
-  --reading-gap: clamp(2rem, 5vw, 4.5rem);
-  --article-width: var(--reading-width);
   padding-bottom: var(--section-space);
 }
 
-.wawasan-reader .wawasan-reading-width {
-  max-width: var(--article-width);
+.wawasan-reader .wawasan-reading-width,
+.wawasan-reader .wawasan-banner-width {
+  max-width: var(--reading-width);
 }
 
 .wawasan-article-banner {
   background:
-    radial-gradient(ellipse at 92% 45%, var(--detail-warm), transparent 73%),
+    radial-gradient(ellipse at 100% 0%, var(--detail-warm), transparent 75%),
     var(--detail-paper);
   border-bottom: 1px solid var(--line);
-  padding-bottom: clamp(1.5rem, 3.6vw, 3rem);
+  padding-bottom: clamp(1.5rem, 4vw, 3.5rem);
 }
 
 .wawasan-article-intro {
@@ -30,7 +28,6 @@ html:has(.wawasan-reader) {
 
 .wawasan-article-header {
   min-width: 0;
-  max-width: var(--reading-width);
 }
 
 .wawasan-article-category {
@@ -41,15 +38,13 @@ html:has(.wawasan-reader) {
 }
 
 .wawasan-reader .wawasan-article-header h1 {
-  font-size: clamp(1.75rem, 3.2vw, 2.85rem);
-  line-height: 1.14;
-  letter-spacing: -0.035em;
-  text-wrap: pretty;
+  color: var(--ink);
+  font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+  font-weight: 620;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
   overflow-wrap: anywhere;
-}
-
-.wawasan-reader .wawasan-article-header h1[data-long-title="true"] {
-  font-size: clamp(1.75rem, 2.9vw, 2.55rem);
 }
 
 .wawasan-article-meta {
@@ -63,20 +58,16 @@ html:has(.wawasan-reader) {
 }
 
 .wawasan-reading-layout {
-  padding-block-start: clamp(1.5rem, 4vw, 3.5rem);
-}
-
-.wawasan-reading-main {
-  min-width: 0;
+  padding-block-start: clamp(1.75rem, 4.5vw, 3.75rem);
 }
 
 .wawasan-article-cover {
   position: relative;
   aspect-ratio: 1.82;
   overflow: hidden;
+  border: 1px solid var(--line);
   border-radius: var(--card-radius);
   background: var(--detail-paper);
-  box-shadow: var(--card-shadow);
 }
 
 .wawasan-article-cover[data-poster="true"] {
@@ -99,21 +90,17 @@ html:has(.wawasan-reader) {
 
 .wawasan-prose {
   color: var(--ink);
-  font-size: clamp(1.0625rem, 1.35vw, 1.125rem);
-  line-height: 1.78;
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.75;
   overflow-wrap: anywhere;
 }
 
 .wawasan-prose > * + * {
-  margin-top: 1.05em;
-}
-
-.wawasan-prose > p:first-of-type {
-  font-size: 1.045em;
+  margin-block-start: 1.15em;
 }
 
 .wawasan-reader .wawasan-prose :is(h2, h3) {
-  margin-block: 1.8em 0.55em;
+  margin-block: 1.9em 0.55em;
   line-height: 1.28;
   letter-spacing: -0.025em;
   text-wrap: pretty;
@@ -121,7 +108,7 @@ html:has(.wawasan-reader) {
 
 .wawasan-reader .wawasan-prose :is(h2, h3):first-child,
 .wawasan-prose :is(h2, h3) + * {
-  margin-top: 0;
+  margin-block-start: 0;
 }
 
 .wawasan-reader .wawasan-prose h2 {
@@ -187,67 +174,10 @@ html:has(.wawasan-reader) {
   text-underline-offset: 0.2em;
 }
 
-.wawasan-toc-desktop {
-  display: none;
-}
-
-.wawasan-toc-mobile {
-  margin-bottom: 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: var(--card-radius);
-  background: var(--panel);
-}
-
-.wawasan-toc-mobile summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: var(--control-height);
-  list-style: none;
-  cursor: pointer;
-  padding: 0.65rem 0.9rem;
-  font-weight: 650;
-}
-
-.wawasan-toc-mobile summary::-webkit-details-marker {
-  display: none;
-}
-
-.wawasan-toc-mobile summary:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-}
-
-.wawasan-toc-mobile[open] summary svg {
-  transform: rotate(180deg);
-}
-
-.wawasan-toc-mobile .wawasan-toc-links {
-  padding: 0 0.55rem 0.55rem;
-}
-
-.wawasan-toc-links ol,
 .wawasan-reader .wawasan-related ul {
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-.wawasan-toc-links a {
-  display: flex;
-  align-items: center;
-  min-height: var(--control-height);
-  padding: 0.4rem 0.45rem;
-  border-radius: var(--control-radius);
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-
-.wawasan-toc-links a:hover,
-.wawasan-toc-links a:focus-visible {
-  color: var(--accent-text);
-  background: var(--tint);
 }
 
 .wawasan-article-end {
@@ -258,10 +188,6 @@ html:has(.wawasan-reader) {
 
 .wawasan-related {
   margin-top: clamp(2.2rem, 5vw, 3.75rem);
-}
-
-.wawasan-reader .wawasan-related ul {
-  max-width: var(--reading-width);
 }
 
 .wawasan-reader .wawasan-related h2 {
@@ -297,52 +223,13 @@ html:has(.wawasan-reader) {
 }
 
 @media (min-width: 960px) {
-  .wawasan-reader[data-contents="true"],
-  .wawasan-reader:has(.wawasan-article-intro[data-cover="true"]) .wawasan-article-banner {
-    --article-width: calc(var(--reading-width) + var(--reading-gap) + var(--toc-width));
+  .wawasan-reader .wawasan-banner-width[data-cover="true"] {
+    max-width: 66rem;
   }
 
-  .wawasan-article-intro[data-cover="true"] {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  .wawasan-banner-width[data-cover="true"] .wawasan-article-intro {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(1.75rem, 4vw, 3.75rem);
-  }
-
-  .wawasan-reader[data-contents="true"] .wawasan-reading-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--toc-width);
-    grid-template-areas: "main contents";
-    gap: var(--reading-gap);
-  }
-
-  .wawasan-reading-main {
-    grid-area: main;
-  }
-
-  .wawasan-toc-desktop {
-    grid-area: contents;
-    position: sticky;
-    top: calc(var(--head-h) + 1.4rem);
-    display: block;
-    align-self: start;
-    max-height: calc(100dvh - var(--head-h) - 2.8rem);
-    overflow: auto;
-    padding: 0.4rem;
-    scrollbar-width: thin;
-  }
-
-  .wawasan-toc-desktop > p {
-    margin: 0 0.45rem 0.6rem;
-    padding-bottom: 0.6rem;
-    border-bottom: 1px solid var(--line);
-    font-weight: 650;
-  }
-
-  .wawasan-toc-desktop .wawasan-toc-links a {
-    min-height: 2.25rem;
-  }
-
-  .wawasan-toc-mobile {
-    display: none;
+    gap: clamp(2rem, 4vw, 3.75rem);
   }
 }

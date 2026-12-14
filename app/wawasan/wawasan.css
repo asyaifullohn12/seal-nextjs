@@ -51,6 +51,7 @@
 
 .insight-cover {
   aspect-ratio: 1.82;
+  flex: none;
   display: grid;
   overflow: hidden;
   background: var(--tint);
@@ -84,21 +85,35 @@
   color: var(--accent-text);
   font-size: 0.8125rem;
   font-weight: 650;
+  line-height: 1.4;
 }
 
-.insights-page .insight-card h3 {
-  margin-top: 0.4rem;
-  font-size: clamp(1.16rem, 1.8vw, 1.45rem);
-  line-height: 1.24;
-  letter-spacing: -0.025em;
-  text-wrap: pretty;
+.insight-title,
+.insight-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--visible-lines);
+  overflow: hidden;
+  min-block-size: calc(var(--visible-lines) * 1lh);
+}
+
+.insights-page .insight-title {
+  --visible-lines: 4;
+  margin-top: 0.5rem;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 620;
+  line-height: 1.28;
+  letter-spacing: -0.022em;
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
 }
 
 .insight-summary {
-  margin-block: 0.6rem 1.1rem;
+  --visible-lines: 3;
+  margin-block: 0.65rem 1rem;
   color: var(--muted);
   font-size: 0.9375rem;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
 .insight-footer {
@@ -151,6 +166,15 @@
 @media (max-width: 560px) {
   .insights-page .insights-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .insight-title,
+  .insight-summary {
+    min-block-size: 0;
+  }
+
+  .insight-title {
+    display: block;
   }
 }
 
