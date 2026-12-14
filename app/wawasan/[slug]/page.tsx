@@ -42,7 +42,9 @@ export default async function ArticlePage({ params }: Props) {
             <div className="wawasan-article-intro">
               <div className="wawasan-article-header">
                 <p className="wawasan-article-category">{article.category}</p>
-                <h1 id="judul-artikel">{article.title}</h1>
+                <h1 id="judul-artikel" data-long-title={article.title.length >= 95}>
+                  {article.title}
+                </h1>
                 <div className="wawasan-article-meta">
                   <time dateTime={article.iso}>{formatArticleDate(article.iso)}</time>
                   <span aria-hidden="true">·</span>

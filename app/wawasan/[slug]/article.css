@@ -42,12 +42,16 @@ html:has(.wawasan-reader) {
 
 .wawasan-reader .wawasan-article-header h1 {
   color: var(--ink);
-  font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+  font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem);
   font-weight: 620;
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: -0.03em;
   text-wrap: balance;
   overflow-wrap: anywhere;
+}
+
+.wawasan-reader .wawasan-article-header h1[data-long-title="true"] {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
 }
 
 .wawasan-article-meta {
